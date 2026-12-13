@@ -1,0 +1,3279 @@
+/*
+just — an Obsidian theme by Pierre Lévy (@picchono), v1.0.0.
+https://github.com/picchono/obsidian-just — MIT licence.
+
+Written from scratch on Obsidian's own variables; it does not build on any other theme.
+Its look and its range of options are inspired by Minimal, by Stephan Ango (kepano).
+
+Every option works without Style Settings: the look you get with no plugin is the
+default look. With the plugin, values are editable in Settings → Style Settings → just.
+Classes starting with just- also work as cssclasses in a note's properties.
+*/
+
+/* @settings
+
+name: just
+id: just
+settings:
+  -
+    id: just-about
+    title: "About"
+    type: info-text
+    description: "Every value has a default in the theme itself: an empty colour means « use the theme's ». Toggles that remove something are off by default, so the theme looks the same without this plugin. Most toggles are also commands (palette, hotkeys). Classes starting with `just-` also work as `cssclasses` in a note's properties."
+    markdown: true
+  -
+    id: just-colours
+    title: "Colours"
+    type: heading
+    level: 1
+    collapsed: true
+    description: "The accent is Obsidian's own (Settings → Appearance → Accent colour) unless set below."
+  -
+    id: just-colours-interface
+    title: "Interface"
+    type: heading
+    level: 2
+    collapsed: true
+  -
+    id: just-bg
+    title: "Page background"
+    description: "Note, tab bar, gutters"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#f0efeb"
+    default-dark: "#262626"
+  -
+    id: just-bg-alt
+    title: "Secondary background"
+    description: "Code blocks, table stripes, opaque panels, menus"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#f5f5f5"
+    default-dark: "#212121"
+  -
+    id: just-hover
+    title: "Hover and active background"
+    type: variable-themed-color
+    format: rgb
+    opacity: true
+    default-light: "rgba(117, 117, 117, 0.1)"
+    default-dark: "rgba(140, 140, 140, 0.12)"
+  -
+    id: just-border
+    title: "Border colour"
+    description: "Also the frame and the tab outlines"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#e6e6e6"
+    default-dark: "#363636"
+  -
+    id: just-border-strong
+    title: "Highlighted border colour"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#d6d6d6"
+    default-dark: "#454545"
+  -
+    id: just-border-active
+    title: "Active border colour"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#c2c2c2"
+    default-dark: "#595959"
+  -
+    id: just-colours-text
+    title: "Text"
+    type: heading
+    level: 2
+    collapsed: true
+  -
+    id: just-text
+    title: "Normal text"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#0f0f0f"
+    default-dark: "#d1d1d1"
+  -
+    id: just-text-muted
+    title: "Muted text"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#757575"
+    default-dark: "#999999"
+  -
+    id: just-text-faint
+    title: "Faint text"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#b5b5b5"
+    default-dark: "#595959"
+  -
+    id: text-formatting
+    title: "Markdown syntax colour"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: bold-color
+    title: "Bold text colour"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: italic-color
+    title: "Italic text colour"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: just-code
+    title: "Inline code"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#5c5c5c"
+    default-dark: "#b3b3b3"
+  -
+    id: text-selection
+    title: "Selected text background"
+    type: variable-themed-color
+    format: rgb
+    opacity: true
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: just-highlight
+    title: "Highlighted text (==text==)"
+    type: variable-themed-color
+    format: rgb
+    opacity: true
+    default-light: "rgba(255, 225, 0, 0.5)"
+    default-dark: "rgba(255, 177, 80, 0.3)"
+  -
+    id: just-colours-accent
+    title: "Accent"
+    type: heading
+    level: 2
+    collapsed: true
+  -
+    id: text-accent
+    title: "Accent colour"
+    description: "Links, folded heading labels"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: text-accent-hover
+    title: "Accent colour (hover)"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: interactive-accent
+    title: "Interactive accent"
+    description: "Checkboxes, buttons, toggles"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: interactive-accent-hover
+    title: "Interactive accent (hover)"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: text-on-accent
+    title: "Text on accent"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: just-colours-extended
+    title: "Extended palette"
+    type: heading
+    level: 2
+    collapsed: true
+    description: "Used by callouts, graph, Canvas and plugins"
+  -
+    id: color-red
+    title: "Red"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: color-orange
+    title: "Orange"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: color-yellow
+    title: "Yellow"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: color-green
+    title: "Green"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: color-cyan
+    title: "Cyan"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: color-blue
+    title: "Blue"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: color-purple
+    title: "Purple"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: color-pink
+    title: "Pink"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: just-text-settings
+    title: "Text"
+    type: heading
+    level: 1
+    collapsed: true
+    description: "Fonts and base size: Settings → Appearance."
+  -
+    id: just-line-width
+    title: "Line width (rem)"
+    description: "Text column width when Readable line length is on"
+    type: variable-number-slider
+    default: 40
+    min: 30
+    max: 60
+    step: 1
+    format: rem
+  -
+    id: just-line-height
+    title: "Line height"
+    type: variable-number-slider
+    default: 1.5
+    min: 1.2
+    max: 2
+    step: 0.05
+  -
+    id: just-p-spacing
+    title: "Paragraph spacing (rem)"
+    description: "Space between paragraphs in Reading view"
+    type: variable-number-slider
+    default: 1.75
+    min: 0.5
+    max: 3
+    step: 0.25
+    format: rem
+  -
+    id: heading-spacing
+    title: "Heading spacing"
+    description: "Space above headings in Reading view, any CSS length"
+    type: variable-text
+    default: "2em"
+  -
+    id: bold-modifier
+    title: "Bold weight added"
+    description: "Added to the normal weight (400) for bold text"
+    type: variable-number-slider
+    default: 200
+    min: 100
+    max: 500
+    step: 100
+  -
+    id: font-ui-small
+    title: "Small interface text (px)"
+    type: variable-number
+    default: 13
+    format: px
+  -
+    id: font-ui-smaller
+    title: "Smaller interface text (px)"
+    type: variable-number
+    default: 11
+    format: px
+  -
+    id: just-headings
+    title: "Headings"
+    type: heading
+    level: 1
+    collapsed: true
+  -
+    id: just-h1
+    title: "Heading 1"
+    type: heading
+    level: 2
+    collapsed: true
+  -
+    id: just-h1-size
+    title: "H1 size (em)"
+    type: variable-number-slider
+    default: 1.75
+    min: 0.8
+    max: 3
+    step: 0.05
+    format: em
+  -
+    id: just-h1-weight
+    title: "H1 weight"
+    type: variable-number-slider
+    default: 700
+    min: 100
+    max: 900
+    step: 100
+  -
+    id: h1-font
+    title: "H1 font"
+    description: "A font name; empty = text font"
+    type: variable-text
+    default: ""
+  -
+    id: h1-color
+    title: "H1 colour"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: just-h1-variant
+    title: "H1 variant"
+    type: variable-select
+    default: "normal"
+    options:
+      -
+        label: Normal
+        value: normal
+      -
+        label: Small caps
+        value: small-caps
+      -
+        label: All small caps
+        value: all-small-caps
+  -
+    id: just-h1-style
+    title: "H1 style"
+    type: variable-select
+    default: "normal"
+    options:
+      -
+        label: Normal
+        value: normal
+      -
+        label: Italic
+        value: italic
+  -
+    id: just-h1-line
+    title: "H1 divider line"
+    description: "A rule under the heading"
+    type: class-toggle
+    default: false
+    addCommand: true
+  -
+    id: just-h2
+    title: "Heading 2"
+    type: heading
+    level: 2
+    collapsed: true
+  -
+    id: just-h2-size
+    title: "H2 size (em)"
+    type: variable-number-slider
+    default: 1.5
+    min: 0.8
+    max: 3
+    step: 0.05
+    format: em
+  -
+    id: just-h2-weight
+    title: "H2 weight"
+    type: variable-number-slider
+    default: 700
+    min: 100
+    max: 900
+    step: 100
+  -
+    id: h2-font
+    title: "H2 font"
+    description: "A font name; empty = text font"
+    type: variable-text
+    default: ""
+  -
+    id: h2-color
+    title: "H2 colour"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: just-h2-variant
+    title: "H2 variant"
+    type: variable-select
+    default: "normal"
+    options:
+      -
+        label: Normal
+        value: normal
+      -
+        label: Small caps
+        value: small-caps
+      -
+        label: All small caps
+        value: all-small-caps
+  -
+    id: just-h2-style
+    title: "H2 style"
+    type: variable-select
+    default: "normal"
+    options:
+      -
+        label: Normal
+        value: normal
+      -
+        label: Italic
+        value: italic
+  -
+    id: just-h2-line
+    title: "H2 divider line"
+    description: "A rule under the heading"
+    type: class-toggle
+    default: false
+    addCommand: true
+  -
+    id: just-h3
+    title: "Heading 3"
+    type: heading
+    level: 2
+    collapsed: true
+  -
+    id: just-h3-size
+    title: "H3 size (em)"
+    type: variable-number-slider
+    default: 1.2
+    min: 0.8
+    max: 3
+    step: 0.05
+    format: em
+  -
+    id: just-h3-weight
+    title: "H3 weight"
+    type: variable-number-slider
+    default: 700
+    min: 100
+    max: 900
+    step: 100
+  -
+    id: h3-font
+    title: "H3 font"
+    description: "A font name; empty = text font"
+    type: variable-text
+    default: ""
+  -
+    id: h3-color
+    title: "H3 colour"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: just-h3-variant
+    title: "H3 variant"
+    type: variable-select
+    default: "normal"
+    options:
+      -
+        label: Normal
+        value: normal
+      -
+        label: Small caps
+        value: small-caps
+      -
+        label: All small caps
+        value: all-small-caps
+  -
+    id: just-h3-style
+    title: "H3 style"
+    type: variable-select
+    default: "normal"
+    options:
+      -
+        label: Normal
+        value: normal
+      -
+        label: Italic
+        value: italic
+  -
+    id: just-h3-line
+    title: "H3 divider line"
+    description: "A rule under the heading"
+    type: class-toggle
+    default: false
+    addCommand: true
+  -
+    id: just-h4
+    title: "Heading 4"
+    type: heading
+    level: 2
+    collapsed: true
+  -
+    id: just-h4-size
+    title: "H4 size (em)"
+    type: variable-number-slider
+    default: 1
+    min: 0.8
+    max: 3
+    step: 0.05
+    format: em
+  -
+    id: just-h4-weight
+    title: "H4 weight"
+    type: variable-number-slider
+    default: 500
+    min: 100
+    max: 900
+    step: 100
+  -
+    id: h4-font
+    title: "H4 font"
+    description: "A font name; empty = text font"
+    type: variable-text
+    default: ""
+  -
+    id: h4-color
+    title: "H4 colour"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: just-h4-variant
+    title: "H4 variant"
+    type: variable-select
+    default: "normal"
+    options:
+      -
+        label: Normal
+        value: normal
+      -
+        label: Small caps
+        value: small-caps
+      -
+        label: All small caps
+        value: all-small-caps
+  -
+    id: just-h4-style
+    title: "H4 style"
+    type: variable-select
+    default: "normal"
+    options:
+      -
+        label: Normal
+        value: normal
+      -
+        label: Italic
+        value: italic
+  -
+    id: just-h4-line
+    title: "H4 divider line"
+    description: "A rule under the heading"
+    type: class-toggle
+    default: false
+    addCommand: true
+  -
+    id: just-h5
+    title: "Heading 5"
+    type: heading
+    level: 2
+    collapsed: true
+  -
+    id: just-h5-size
+    title: "H5 size (em)"
+    type: variable-number-slider
+    default: 1
+    min: 0.8
+    max: 3
+    step: 0.05
+    format: em
+  -
+    id: just-h5-weight
+    title: "H5 weight"
+    type: variable-number-slider
+    default: 500
+    min: 100
+    max: 900
+    step: 100
+  -
+    id: h5-font
+    title: "H5 font"
+    description: "A font name; empty = text font"
+    type: variable-text
+    default: ""
+  -
+    id: h5-color
+    title: "H5 colour"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: just-h5-variant
+    title: "H5 variant"
+    type: variable-select
+    default: "small-caps"
+    options:
+      -
+        label: Normal
+        value: normal
+      -
+        label: Small caps
+        value: small-caps
+      -
+        label: All small caps
+        value: all-small-caps
+  -
+    id: just-h5-style
+    title: "H5 style"
+    type: variable-select
+    default: "normal"
+    options:
+      -
+        label: Normal
+        value: normal
+      -
+        label: Italic
+        value: italic
+  -
+    id: just-h5-line
+    title: "H5 divider line"
+    description: "A rule under the heading"
+    type: class-toggle
+    default: false
+    addCommand: true
+  -
+    id: just-h6
+    title: "Heading 6"
+    type: heading
+    level: 2
+    collapsed: true
+  -
+    id: just-h6-size
+    title: "H6 size (em)"
+    type: variable-number-slider
+    default: 1
+    min: 0.8
+    max: 3
+    step: 0.05
+    format: em
+  -
+    id: just-h6-weight
+    title: "H6 weight"
+    type: variable-number-slider
+    default: 400
+    min: 100
+    max: 900
+    step: 100
+  -
+    id: h6-font
+    title: "H6 font"
+    description: "A font name; empty = text font"
+    type: variable-text
+    default: ""
+  -
+    id: h6-color
+    title: "H6 colour"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: just-h6-variant
+    title: "H6 variant"
+    type: variable-select
+    default: "small-caps"
+    options:
+      -
+        label: Normal
+        value: normal
+      -
+        label: Small caps
+        value: small-caps
+      -
+        label: All small caps
+        value: all-small-caps
+  -
+    id: just-h6-style
+    title: "H6 style"
+    type: variable-select
+    default: "normal"
+    options:
+      -
+        label: Normal
+        value: normal
+      -
+        label: Italic
+        value: italic
+  -
+    id: just-h6-line
+    title: "H6 divider line"
+    description: "A rule under the heading"
+    type: class-toggle
+    default: false
+    addCommand: true
+  -
+    id: just-heading-line-color
+    title: "Divider line colour"
+    description: "Empty = border colour"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: just-heading-labels-off
+    title: "Hide the H1–H6 labels"
+    description: "Show Obsidian's fold arrows instead of the level labels in the margin"
+    type: class-toggle
+    default: false
+    addCommand: true
+  -
+    id: just-titles
+    title: "Titles"
+    type: heading
+    level: 1
+    collapsed: true
+  -
+    id: just-titles-bar
+    title: "Title bar (breadcrumb above the note)"
+    type: heading
+    level: 2
+    collapsed: true
+  -
+    id: just-title-bar
+    title: "Visibility"
+    type: class-select
+    allowEmpty: false
+    default: "just-title-bar-hover"
+    options:
+      -
+        label: On hover
+        value: just-title-bar-hover
+      -
+        label: Always
+        value: just-title-bar-visible
+      -
+        label: Never
+        value: just-title-bar-hidden
+  -
+    id: file-header-font-size
+    title: "Font size"
+    type: variable-text
+    default: "var(--font-ui-small)"
+  -
+    id: file-header-font-weight
+    title: "Font weight"
+    type: variable-number-slider
+    default: 400
+    min: 100
+    max: 900
+    step: 100
+  -
+    id: file-header-justify
+    title: "Alignment"
+    type: variable-select
+    default: "center"
+    options:
+      -
+        label: Centre
+        value: center
+      -
+        label: Left
+        value: left
+  -
+    id: title-color
+    title: "Text colour (active)"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: title-color-inactive
+    title: "Text colour (inactive)"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: just-titles-inline
+    title: "Inline title"
+    type: heading
+    level: 2
+    collapsed: true
+  -
+    id: inline-title-font
+    title: "Font"
+    description: "A font name; empty = text font"
+    type: variable-text
+    default: ""
+  -
+    id: inline-title-size
+    title: "Font size"
+    type: variable-text
+    default: "var(--h1-size)"
+  -
+    id: inline-title-weight
+    title: "Font weight"
+    type: variable-number-slider
+    default: 700
+    min: 100
+    max: 900
+    step: 100
+  -
+    id: inline-title-color
+    title: "Colour"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: just-window
+    title: "Window and frame"
+    type: heading
+    level: 1
+    collapsed: true
+  -
+    id: just-gutter
+    title: "Gutter (px)"
+    description: "Space around the frame; also the edge strip that reveals hidden panels and the status bar"
+    type: variable-number-slider
+    default: 16
+    min: 6
+    max: 40
+    step: 2
+    format: px
+  -
+    id: just-frame-radius
+    title: "Frame corner radius (px)"
+    type: variable-number-slider
+    default: 8
+    min: 0
+    max: 24
+    step: 1
+    format: px
+  -
+    id: just-frame-off
+    title: "Hide the frame line"
+    description: "Keeps the gutter, removes the rounded line"
+    type: class-toggle
+    default: false
+    addCommand: true
+  -
+    id: just-frame-bg
+    title: "Frame background"
+    description: "Gutters and tab bar; empty = page background"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: just-frame-icon
+    title: "Frame icon colour"
+    description: "Icons in the tab bars; empty = muted text"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: header-height
+    title: "Tab bar height"
+    type: variable-text
+    default: "40px"
+  -
+    id: just-window-title-off
+    title: "Hide the window title"
+    description: "Only with the native or Obsidian title bar"
+    type: class-toggle
+    default: false
+    addCommand: true
+  -
+    id: titlebar-text-color-focused
+    title: "Window title colour (focused)"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: titlebar-text-color
+    title: "Window title colour (inactive)"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: titlebar-text-weight
+    title: "Window title weight"
+    type: variable-number-slider
+    default: 700
+    min: 100
+    max: 900
+    step: 100
+  -
+    id: workspace-background-translucent
+    title: "Translucent background"
+    description: "With Settings → Appearance → Translucent window"
+    type: variable-themed-color
+    format: rgb
+    opacity: true
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: just-panels
+    title: "Side panels, ribbon and status bar"
+    type: heading
+    level: 1
+    collapsed: true
+  -
+    id: just-panel-width
+    title: "Width of a panel revealed on hover (px)"
+    type: variable-number-slider
+    default: 300
+    min: 200
+    max: 500
+    step: 10
+    format: px
+  -
+    id: just-autohide-panels-off
+    title: "Keep collapsed panels hidden"
+    description: "They no longer slide in when the mouse reaches the window edge"
+    type: class-toggle
+    default: false
+    addCommand: true
+  -
+    id: just-opaque-sidebars
+    title: "Opaque side panels"
+    description: "Side panels and ribbon take the secondary background"
+    type: class-toggle
+    default: false
+    addCommand: true
+  -
+    id: just-ribbon
+    title: "Ribbon"
+    type: class-select
+    allowEmpty: false
+    default: "just-ribbon-slide"
+    options:
+      -
+        label: Slides in with the left panel
+        value: just-ribbon-slide
+      -
+        label: Always visible
+        value: just-ribbon-visible
+      -
+        label: Hidden
+        value: just-ribbon-hidden
+  -
+    id: just-sidebar-tabs
+    title: "Panel tab style"
+    type: class-select
+    allowEmpty: false
+    default: "just-sidebar-tabs-default"
+    options:
+      -
+        label: Obsidian
+        value: just-sidebar-tabs-default
+      -
+        label: Underline
+        value: just-sidebar-tabs-underline
+      -
+        label: Wide segmented
+        value: just-sidebar-tabs-wide
+      -
+        label: Index cards
+        value: just-sidebar-tabs-index
+      -
+        label: Square
+        value: just-sidebar-tabs-square
+      -
+        label: Plain icons
+        value: just-sidebar-tabs-plain
+  -
+    id: just-sidebar-names
+    title: "Panel tab names"
+    type: class-select
+    allowEmpty: false
+    default: "just-sidebar-names-off"
+    options:
+      -
+        label: Icons only
+        value: just-sidebar-names-off
+      -
+        label: Always
+        value: just-sidebar-names-on
+      -
+        label: When the tab is alone
+        value: just-sidebar-names-single
+  -
+    id: just-vault-profile
+    title: "Vault name and buttons"
+    type: class-select
+    allowEmpty: false
+    default: "just-vault-profile-bottom"
+    options:
+      -
+        label: Bottom of the left panel
+        value: just-vault-profile-bottom
+      -
+        label: Top of the left panel
+        value: just-vault-profile-top
+  -
+    id: just-hide-help
+    title: "Hide the help button"
+    type: class-toggle
+    default: false
+    addCommand: true
+  -
+    id: just-hide-settings
+    title: "Hide the settings button"
+    type: class-toggle
+    default: false
+    addCommand: true
+  -
+    id: just-autohide-status-off
+    title: "Always show the status bar"
+    description: "Otherwise it hides in the bottom gutter and rises when reached"
+    type: class-toggle
+    default: false
+    addCommand: true
+  -
+    id: mobile-sidebar-width
+    title: "Mobile panel width"
+    description: "Any CSS width, e.g. 280px"
+    type: variable-text
+    default: "84vw"
+  -
+    id: just-tabs
+    title: "Note tabs"
+    type: heading
+    level: 1
+    collapsed: true
+  -
+    id: just-tab-style
+    title: "Tab style"
+    type: class-select
+    allowEmpty: false
+    default: "just-tabs-framed"
+    options:
+      -
+        label: Framed rectangles
+        value: just-tabs-framed
+      -
+        label: Plain (fill when active)
+        value: just-tabs-plain
+      -
+        label: Underline
+        value: just-tabs-underline
+      -
+        label: Obsidian
+        value: just-tabs-obsidian
+  -
+    id: just-tab-radius
+    title: "Corner radius (px)"
+    type: variable-number-slider
+    default: 5
+    min: 0
+    max: 14
+    step: 1
+    format: px
+  -
+    id: tab-text-color
+    title: "Text colour"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: tab-text-color-focused-active
+    title: "Text colour (active)"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: just-tab-stacks
+    title: "Stacked tabs"
+    type: heading
+    level: 2
+    collapsed: true
+  -
+    id: tab-stacked-pane-width
+    title: "Stacked note width (px)"
+    type: variable-number
+    default: 700
+    format: px
+  -
+    id: tab-stacked-header-width
+    title: "Spine width (px)"
+    type: variable-number
+    default: 40
+    format: px
+  -
+    id: just-spine
+    title: "Spine text"
+    type: class-select
+    allowEmpty: false
+    default: "just-spine-top"
+    options:
+      -
+        label: From the top
+        value: just-spine-top
+      -
+        label: From the top, flipped
+        value: just-spine-top-flipped
+      -
+        label: From the bottom
+        value: just-spine-bottom
+      -
+        label: From the bottom, flipped
+        value: just-spine-bottom-flipped
+      -
+        label: Centred
+        value: just-spine-center
+      -
+        label: Centred, flipped
+        value: just-spine-center-flipped
+  -
+    id: just-spine-order
+    title: "Spine element order"
+    type: variable-select
+    default: "row"
+    options:
+      -
+        label: Icon then title
+        value: row
+      -
+        label: Title then icon
+        value: row-reverse
+  -
+    id: just-lists
+    title: "Lists and tasks"
+    type: heading
+    level: 1
+    collapsed: true
+  -
+    id: checkbox-color
+    title: "Checkbox colour (checked)"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: just-checkbox-radius
+    title: "Checkbox corner radius (px)"
+    description: "0 square, 3 rounded, 8 round"
+    type: variable-number-slider
+    default: 3
+    min: 0
+    max: 8
+    step: 1
+    format: px
+  -
+    id: just-strike-tasks
+    title: "Strike completed tasks"
+    description: "Otherwise done tasks keep the normal text"
+    type: class-toggle
+    default: false
+    addCommand: true
+  -
+    id: list-spacing
+    title: "List item spacing (em)"
+    type: variable-number-slider
+    default: 0.075
+    min: 0
+    max: 0.5
+    step: 0.025
+    format: em
+  -
+    id: list-indent
+    title: "Nested list indentation (em)"
+    type: variable-number-slider
+    default: 2
+    min: 1
+    max: 3.5
+    step: 0.25
+    format: em
+  -
+    id: indentation-guide-color
+    title: "Indentation guide"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: indentation-guide-color-active
+    title: "Indentation guide (active)"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: just-links
+    title: "Links"
+    type: heading
+    level: 1
+    collapsed: true
+  -
+    id: link-color
+    title: "Internal link"
+    description: "Wikilinks, and every internal link in Reading view. In Live Preview, Obsidian colours Markdown-style links [text](note.md) as external links"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: link-color-hover
+    title: "Internal link (hover)"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: link-unresolved-opacity
+    title: "Unresolved link opacity"
+    type: variable-number-slider
+    default: 0.7
+    min: 0.2
+    max: 1
+    step: 0.05
+  -
+    id: link-unresolved-color
+    title: "Unresolved link colour"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: link-unresolved-decoration-color
+    title: "Unresolved link underline"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: link-external-color
+    title: "External link"
+    description: "Also Markdown-style internal links in Live Preview"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: link-external-color-hover
+    title: "External link (hover)"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: just-tags
+    title: "Tags"
+    type: heading
+    level: 1
+    collapsed: true
+  -
+    id: just-tags-plain
+    title: "Plain tags"
+    description: "Tags as coloured text, without pill"
+    type: class-toggle
+    default: false
+    addCommand: true
+  -
+    id: tag-radius
+    title: "Corner radius (px)"
+    description: "14 pill, 4 rounded, 0 square"
+    type: variable-number-slider
+    default: 14
+    min: 0
+    max: 14
+    step: 1
+    format: px
+  -
+    id: tag-border-width
+    title: "Border width (px)"
+    type: variable-number-slider
+    default: 1
+    min: 0
+    max: 3
+    step: 1
+    format: px
+  -
+    id: tag-color
+    title: "Text colour"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: tag-background
+    title: "Background"
+    type: variable-themed-color
+    format: rgb
+    opacity: true
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: tag-background-hover
+    title: "Background (hover)"
+    type: variable-themed-color
+    format: rgb
+    opacity: true
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: just-quotes
+    title: "Blockquotes"
+    type: heading
+    level: 1
+    collapsed: true
+  -
+    id: blockquote-color
+    title: "Text colour"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: blockquote-background-color
+    title: "Background"
+    type: variable-themed-color
+    format: rgb
+    opacity: true
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: blockquote-border-color
+    title: "Bar colour"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: just-quote-border
+    title: "Bar width (px)"
+    type: variable-number-slider
+    default: 1
+    min: 0
+    max: 6
+    step: 1
+    format: px
+  -
+    id: just-quote-size
+    title: "Font size"
+    description: "Any CSS size, e.g. 0.95em"
+    type: variable-text
+    default: "1em"
+  -
+    id: just-quote-style
+    title: "Font style"
+    type: variable-select
+    default: "normal"
+    options:
+      -
+        label: Normal
+        value: normal
+      -
+        label: Italic
+        value: italic
+  -
+    id: just-callouts
+    title: "Callouts"
+    type: heading
+    level: 1
+    collapsed: true
+  -
+    id: just-callout-style
+    title: "Style"
+    type: class-select
+    allowEmpty: false
+    default: "just-callouts-filled"
+    options:
+      -
+        label: Filled (Obsidian)
+        value: just-callouts-filled
+      -
+        label: Outlined
+        value: just-callouts-outlined
+  -
+    id: callout-blend-mode
+    title: "Colour blending"
+    type: variable-select
+    default: "var(--highlight-mix-blend-mode)"
+    options:
+      -
+        label: Blend
+        value: var(--highlight-mix-blend-mode)
+      -
+        label: Plain
+        value: normal
+  -
+    id: just-code-blocks
+    title: "Code"
+    type: heading
+    level: 1
+    collapsed: true
+  -
+    id: code-size
+    title: "Font size"
+    type: variable-text
+    default: "0.8em"
+  -
+    id: just-code-scroll
+    title: "Scroll long lines"
+    description: "Instead of wrapping them"
+    type: class-toggle
+    default: false
+    addCommand: true
+  -
+    id: code-background
+    title: "Block background"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: code-normal
+    title: "Block text"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: just-syntax
+    title: "Syntax highlighting"
+    type: heading
+    level: 2
+    collapsed: true
+  -
+    id: code-comment
+    title: "Comments"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: code-function
+    title: "Functions"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: code-keyword
+    title: "Keywords"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: code-important
+    title: "Important"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: code-operator
+    title: "Operators"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: code-property
+    title: "Properties"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: code-punctuation
+    title: "Punctuation"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: code-string
+    title: "Strings"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: code-tag
+    title: "Tags"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: code-value
+    title: "Values"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: just-tables
+    title: "Tables"
+    type: heading
+    level: 1
+    collapsed: true
+  -
+    id: table-text-size
+    title: "Font size"
+    type: variable-text
+    default: "1em"
+  -
+    id: table-column-min-width
+    title: "Minimum column width"
+    type: variable-text
+    default: "6ch"
+  -
+    id: table-column-max-width
+    title: "Maximum column width"
+    type: variable-text
+    default: "none"
+  -
+    id: just-table-width
+    title: "Table width"
+    type: class-select
+    allowEmpty: false
+    default: "just-tables-normal"
+    options:
+      -
+        label: Natural width
+        value: just-tables-normal
+      -
+        label: Full column width
+        value: just-tables-full
+  -
+    id: just-row-lines
+    title: "Row lines"
+    type: class-toggle
+    default: false
+    addCommand: true
+  -
+    id: just-col-lines
+    title: "Column lines"
+    type: class-toggle
+    default: false
+    addCommand: true
+  -
+    id: just-cell-lines
+    title: "Cell lines (full grid)"
+    type: class-toggle
+    default: false
+    addCommand: true
+  -
+    id: just-row-alt
+    title: "Striped rows"
+    type: class-toggle
+    default: false
+    addCommand: true
+  -
+    id: just-col-alt
+    title: "Striped columns"
+    type: class-toggle
+    default: false
+    addCommand: true
+  -
+    id: just-table-tabular
+    title: "Tabular figures"
+    description: "Digits of equal width"
+    type: class-toggle
+    default: false
+    addCommand: true
+  -
+    id: just-table-numbers
+    title: "Row numbers"
+    type: class-toggle
+    default: false
+    addCommand: true
+  -
+    id: just-table-center
+    title: "Centre small tables"
+    type: class-toggle
+    default: false
+    addCommand: true
+  -
+    id: just-table-nowrap
+    title: "No line wrap in cells"
+    type: class-toggle
+    default: false
+    addCommand: true
+  -
+    id: just-row-hover
+    title: "Highlight the row under the mouse"
+    type: class-toggle
+    default: false
+    addCommand: true
+  -
+    id: table-row-background-hover
+    title: "Highlighted row background"
+    type: variable-themed-color
+    format: rgb
+    opacity: true
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: just-embeds
+    title: "Embeds and transclusions"
+    type: heading
+    level: 1
+    collapsed: true
+  -
+    id: just-embed-strict
+    title: "Seamless embeds"
+    description: "No frame, padding or title: the embedded text reads as part of the note"
+    type: class-toggle
+    default: false
+    addCommand: true
+  -
+    id: just-embed-hide-title
+    title: "Hide embed titles"
+    type: class-toggle
+    default: false
+    addCommand: true
+  -
+    id: just-embed-underline
+    title: "Underline embedded text"
+    type: class-toggle
+    default: false
+    addCommand: true
+  -
+    id: embed-max-height
+    title: "Maximum height"
+    description: "e.g. 400px"
+    type: variable-text
+    default: "4000px"
+  -
+    id: just-embed-decoration-style
+    title: "Underline style"
+    type: variable-select
+    default: "solid"
+    options:
+      -
+        label: solid
+        value: solid
+      -
+        label: dashed
+        value: dashed
+      -
+        label: dotted
+        value: dotted
+      -
+        label: double
+        value: double
+      -
+        label: wavy
+        value: wavy
+  -
+    id: just-embed-decoration-color
+    title: "Underline colour"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: embed-background
+    title: "Background"
+    type: variable-themed-color
+    format: rgb
+    opacity: true
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: just-images
+    title: "Images"
+    type: heading
+    level: 1
+    collapsed: true
+  -
+    id: just-image-muted
+    title: "Opacity in dark mode"
+    description: "Full opacity on hover"
+    type: variable-number-slider
+    default: 0.7
+    min: 0.2
+    max: 1
+    step: 0.05
+  -
+    id: just-image-radius
+    title: "Corner radius (px)"
+    type: variable-number-slider
+    default: 4
+    min: 0
+    max: 16
+    step: 1
+    format: px
+  -
+    id: just-image-blend
+    title: "Blend images in light mode"
+    description: "White backgrounds take the page colour"
+    type: class-toggle
+    default: false
+    addCommand: true
+  -
+    id: just-img-grid-fit
+    title: "Image grid crop"
+    description: "For notes with cssclasses: img-grid"
+    type: variable-select
+    default: "cover"
+    options:
+      -
+        label: Fill (crop)
+        value: cover
+      -
+        label: Fit (whole image)
+        value: contain
+  -
+    id: just-img-grid-background
+    title: "Image grid background"
+    type: variable-themed-color
+    format: rgb
+    opacity: true
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: just-properties
+    title: "Properties"
+    type: heading
+    level: 1
+    collapsed: true
+  -
+    id: just-props-heading-off
+    title: "Hide the « Properties » heading"
+    type: class-toggle
+    default: false
+    addCommand: true
+  -
+    id: just-props-add-off
+    title: "Hide the « Add property » button"
+    type: class-toggle
+    default: false
+    addCommand: true
+  -
+    id: just-props-icons-off
+    title: "Hide property icons"
+    type: class-toggle
+    default: false
+    addCommand: true
+  -
+    id: just-props-lines
+    title: "Lines between properties"
+    type: class-toggle
+    default: false
+    addCommand: true
+  -
+    id: just-props-label-width
+    title: "Property name width"
+    description: "In multiples of the small font size"
+    type: variable-number-slider
+    default: 9
+    min: 4
+    max: 20
+    step: 0.5
+  -
+    id: just-bases
+    title: "Bases"
+    type: heading
+    level: 1
+    collapsed: true
+  -
+    id: just-bases-toolbar-opacity
+    title: "Toolbar opacity (embedded bases)"
+    description: "0 = shown only on hover"
+    type: variable-number-slider
+    default: 1
+    min: 0
+    max: 1
+    step: 0.05
+  -
+    id: bases-table-header-icon-display
+    title: "Table header icons"
+    type: variable-select
+    default: "flex"
+    options:
+      -
+        label: Shown
+        value: flex
+      -
+        label: Hidden
+        value: none
+  -
+    id: bases-table-row-height
+    title: "Table row height (px)"
+    type: variable-number
+    default: 30
+    format: px
+  -
+    id: just-bases-cards
+    title: "Card view"
+    type: heading
+    level: 2
+    collapsed: true
+    description: "Minimal's card options, applied to the cards of Bases"
+  -
+    id: bases-cards-background
+    title: "Card background"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: just-cards-background-hover
+    title: "Card background (hover)"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: bases-cards-cover-background
+    title: "Image area background"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: just-cards-border-width
+    title: "Border width (px)"
+    type: variable-number-slider
+    default: 1
+    min: 0
+    max: 3
+    step: 1
+    format: px
+  -
+    id: just-cards-radius
+    title: "Corner radius (px)"
+    type: variable-number-slider
+    default: 8
+    min: 0
+    max: 20
+    step: 1
+    format: px
+  -
+    id: bases-cards-font-size
+    title: "Font size"
+    type: variable-text
+    default: "var(--font-smaller)"
+  -
+    id: just-views
+    title: "Graph, Canvas, PDFs, progress bars"
+    type: heading
+    level: 1
+    collapsed: true
+  -
+    id: just-graph
+    title: "Graph"
+    type: heading
+    level: 2
+    collapsed: true
+  -
+    id: graph-line
+    title: "Lines"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: graph-node
+    title: "Nodes"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: graph-node-focused
+    title: "Active node"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: graph-node-tag
+    title: "Tag nodes"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: graph-node-attachment
+    title: "Attachment nodes"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: graph-node-unresolved
+    title: "Unresolved nodes"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: just-canvas
+    title: "Canvas"
+    type: heading
+    level: 2
+    collapsed: true
+  -
+    id: canvas-dot-pattern
+    title: "Dot pattern"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: just-pdf
+    title: "PDFs"
+    type: heading
+    level: 2
+    collapsed: true
+  -
+    id: just-pdf-shadows
+    title: "Page shadows"
+    description: "Otherwise pages sit seamless on the background"
+    type: class-toggle
+    default: false
+    addCommand: true
+  -
+    id: just-pdf-invert-off
+    title: "Don't invert PDFs in dark mode"
+    type: class-toggle
+    default: false
+    addCommand: true
+  -
+    id: just-pdf-blend-off
+    title: "Don't blend PDFs in light mode"
+    description: "Blending lets white pages take the page colour"
+    type: class-toggle
+    default: false
+    addCommand: true
+  -
+    id: just-pdf-dark-opacity
+    title: "PDF opacity in dark mode"
+    type: variable-number-slider
+    default: 1
+    min: 0.2
+    max: 1
+    step: 0.05
+  -
+    id: just-progress
+    title: "Progress bars"
+    type: heading
+    level: 2
+    collapsed: true
+  -
+    id: just-progress-complete
+    title: "Completed bar colour"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: just-editor
+    title: "Editor margin and active line"
+    type: heading
+    level: 1
+    collapsed: true
+  -
+    id: just-active-line-on
+    title: "Highlight the active line"
+    type: class-toggle
+    default: false
+    addCommand: true
+  -
+    id: just-active-line-bg
+    title: "Active line background"
+    type: variable-themed-color
+    format: rgb
+    opacity: true
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: just-folding-offset
+    title: "Margin width (px)"
+    description: "Room for fold labels and line numbers"
+    type: variable-number-slider
+    default: 32
+    min: 16
+    max: 64
+    step: 2
+    format: px
+  -
+    id: just-gutter-background
+    title: "Margin background"
+    type: variable-themed-color
+    format: rgb
+    opacity: true
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: just-line-number-color
+    title: "Line numbers"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: just-line-number-color-active
+    title: "Active line number"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: just-icons
+    title: "Icons"
+    type: heading
+    level: 1
+    collapsed: true
+  -
+    id: icon-opacity
+    title: "Opacity (inactive)"
+    type: variable-number-slider
+    default: 0.85
+    min: 0.2
+    max: 1
+    step: 0.05
+  -
+    id: icon-color
+    title: "Colour"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: icon-color-hover
+    title: "Colour (hover)"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: icon-color-active
+    title: "Colour (active)"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: icon-color-focused
+    title: "Colour (focused)"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: "#"
+    default-dark: "#"
+  -
+    id: just-advanced
+    title: "Advanced"
+    type: heading
+    level: 1
+    collapsed: true
+  -
+    id: just-hide-markdown
+    title: "Hide Markdown syntax"
+    description: "Live Preview hides **, _, [[ ]], # … even on the active line. The characters are still there"
+    type: class-toggle
+    default: false
+    addCommand: true
+  -
+    id: just-hide-settings-desc
+    title: "Hide setting descriptions"
+    description: "Press and hold a setting's name to read its description"
+    type: class-toggle
+    default: false
+    addCommand: true
+  -
+    id: just-animations
+    title: "Animation speed"
+    type: class-select
+    allowEmpty: false
+    default: "just-animations-normal"
+    options:
+      -
+        label: Normal
+        value: just-animations-normal
+      -
+        label: Fast
+        value: just-animations-fast
+      -
+        label: None
+        value: just-animations-off
+  -
+    id: cursor
+    title: "Cursor on buttons"
+    type: variable-select
+    default: "default"
+    options:
+      -
+        label: Arrow
+        value: default
+      -
+        label: Hand
+        value: pointer
+      -
+        label: Crosshair
+        value: crosshair
+  -
+    id: just-mobile-toolbar-off
+    title: "Hide the mobile toolbar"
+    type: class-toggle
+    default: false
+    addCommand: true
+*/
+
+/* ==========================================================================
+   1. Defaults
+   Style Settings writes the values you change on body.css-settings-manager,
+   which outranks every rule below; nothing here uses !important for that.
+   ========================================================================== */
+
+body {
+  --just-line-width: 40rem;
+  --just-line-height: 1.5;
+  --just-p-spacing: 1.75rem;
+
+  --just-h1-size: 1.75em;  --just-h1-weight: 700; --just-h1-variant: normal;     --just-h1-style: normal;
+  --just-h2-size: 1.5em;   --just-h2-weight: 700; --just-h2-variant: normal;     --just-h2-style: normal;
+  --just-h3-size: 1.2em;   --just-h3-weight: 700; --just-h3-variant: normal;     --just-h3-style: normal;
+  --just-h4-size: 1em;     --just-h4-weight: 500; --just-h4-variant: normal;     --just-h4-style: normal;
+  --just-h5-size: 1em;     --just-h5-weight: 500; --just-h5-variant: small-caps; --just-h5-style: normal;
+  --just-h6-size: 1em;     --just-h6-weight: 400; --just-h6-variant: small-caps; --just-h6-style: normal;
+
+  --just-gutter: 16px;
+  --just-frame-radius: 8px;
+  --just-panel-width: 300px;
+  --just-tab-radius: 5px;
+  --just-spine-order: row;
+
+  --just-checkbox-radius: 3px;
+  --just-image-radius: 4px;
+  --just-image-muted: 0.7;
+  --just-img-grid-fit: cover;
+  --just-img-grid-background: transparent;
+  --just-quote-border: 1px;
+  --just-quote-size: 1em;
+  --just-quote-style: normal;
+  --just-embed-decoration-style: solid;
+  --just-props-label-width: 9;
+  --just-bases-toolbar-opacity: 1;
+  --just-cards-border-width: 1px;
+  --just-cards-radius: 8px;
+  --just-pdf-dark-opacity: 1;
+  --just-folding-offset: 32px;
+  --just-gutter-background: transparent;
+}
+
+.theme-light {
+  --just-bg: #f0efeb;
+  --just-bg-alt: #f5f5f5;
+  --just-hover: rgba(117, 117, 117, 0.1);
+  --just-border: #e6e6e6;
+  --just-border-strong: #d6d6d6;
+  --just-border-active: #c2c2c2;
+  --just-text: #0f0f0f;
+  --just-text-muted: #757575;
+  --just-text-faint: #b5b5b5;
+  --just-code: #5c5c5c;
+  --just-highlight: rgba(255, 225, 0, 0.5);
+  --just-active-line-bg: rgba(0, 0, 0, 0.035);
+}
+
+.theme-dark {
+  --just-bg: #262626;
+  --just-bg-alt: #212121;
+  --just-hover: rgba(140, 140, 140, 0.12);
+  --just-border: #363636;
+  --just-border-strong: #454545;
+  --just-border-active: #595959;
+  --just-text: #d1d1d1;
+  --just-text-muted: #999999;
+  --just-text-faint: #595959;
+  --just-code: #b3b3b3;
+  --just-highlight: rgba(255, 177, 80, 0.3);
+  --just-active-line-bg: rgba(255, 255, 255, 0.04);
+}
+
+/* ==========================================================================
+   2. Colours mapped to Obsidian's names
+   ========================================================================== */
+
+.theme-light,
+.theme-dark {
+  --background-primary: var(--just-bg);
+  --background-primary-alt: var(--just-bg-alt);
+  --background-secondary: var(--just-bg-alt);
+  --background-secondary-alt: var(--just-bg);
+  --background-table-rows: var(--just-bg-alt);
+  --background-modifier-border: var(--just-border);
+  --background-modifier-border-hover: var(--just-border-strong);
+  --background-modifier-border-focus: var(--just-border-active);
+  --background-modifier-hover: var(--just-hover);
+  --background-modifier-active-hover: var(--just-hover);
+  --background-modifier-form-field: var(--just-bg);
+  --background-modifier-form-field-highlighted: var(--just-bg);
+  --divider-color: var(--just-border);
+  --frame-divider-color: var(--just-border);
+  --tab-outline-color: var(--just-border);
+  --titlebar-background: var(--just-frame-bg, var(--just-bg));
+  --titlebar-background-focused: var(--just-frame-bg, var(--just-bg));
+  --ribbon-background: var(--just-bg);
+  --ribbon-background-collapsed: var(--just-bg);
+  --tab-container-background: var(--just-bg);
+  --mobile-sidebar-background: var(--just-bg);
+  --search-result-background: var(--just-bg);
+  --interactive-normal: var(--just-border);
+  --interactive-hover: var(--just-border-strong);
+
+  --text-normal: var(--just-text);
+  --text-muted: var(--just-text-muted);
+  --text-faint: var(--just-text-faint);
+  --text-formatting: var(--just-text-faint);
+  --text-code: var(--just-code);
+  --code-normal: var(--just-text);
+  --text-highlight-bg: var(--just-highlight);
+  --text-selection: color-mix(in srgb, var(--color-accent) 22%, transparent);
+  --list-marker-color: var(--just-text-faint);
+  --quote-opening-modifier: var(--just-border-strong);
+
+  --icon-color: var(--just-text-muted);
+  --icon-color-hover: var(--just-text-muted);
+  --icon-color-active: var(--just-text);
+  --icon-color-focused: var(--just-text);
+  --nav-item-color: var(--just-text-muted);
+  --nav-item-color-hover: var(--just-text);
+  --nav-item-color-active: var(--just-text);
+  --nav-item-color-selected: var(--just-text);
+  --nav-item-background-hover: var(--just-hover);
+  --nav-item-background-active: var(--just-hover);
+  --nav-indentation-guide-color: var(--just-border);
+  --title-color: var(--just-text);
+  --title-color-inactive: var(--just-text-muted);
+  --titlebar-text-color: var(--just-text-muted);
+  --titlebar-text-color-focused: var(--just-text);
+  --tab-text-color: var(--just-text-muted);
+  --tab-text-color-focused: var(--just-text-muted);
+  --tab-text-color-focused-active: var(--just-text);
+  --tab-text-color-focused-active-current: var(--just-text);
+  --vault-profile-color: var(--just-text);
+
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb-bg: var(--just-border);
+  --scrollbar-active-thumb-bg: var(--just-border-strong);
+}
+
+/* ==========================================================================
+   3. Text, headings, titles
+   ========================================================================== */
+
+body {
+  --file-line-width: var(--just-line-width);
+  --line-height-normal: var(--just-line-height);
+  --p-spacing: var(--just-p-spacing);
+  --heading-spacing: 2em;
+  --font-ui-smaller: 11px;
+  --header-height: 40px;
+  --inline-title-margin-bottom: 1rem;
+  --code-size: 0.8em;
+
+  --h1-size: var(--just-h1-size); --h1-weight: var(--just-h1-weight); --h1-variant: var(--just-h1-variant); --h1-style: var(--just-h1-style);
+  --h2-size: var(--just-h2-size); --h2-weight: var(--just-h2-weight); --h2-variant: var(--just-h2-variant); --h2-style: var(--just-h2-style);
+  --h3-size: var(--just-h3-size); --h3-weight: var(--just-h3-weight); --h3-variant: var(--just-h3-variant); --h3-style: var(--just-h3-style);
+  --h4-size: var(--just-h4-size); --h4-weight: var(--just-h4-weight); --h4-variant: var(--just-h4-variant); --h4-style: var(--just-h4-style);
+  --h5-size: var(--just-h5-size); --h5-weight: var(--just-h5-weight); --h5-variant: var(--just-h5-variant); --h5-style: var(--just-h5-style);
+  --h6-size: var(--just-h6-size); --h6-weight: var(--just-h6-weight); --h6-variant: var(--just-h6-variant); --h6-style: var(--just-h6-style);
+}
+
+/* Obsidian has no variable for the variant: apply it on the headings */
+.markdown-rendered h1, .HyperMD-header-1, .cm-header-1 { font-variant: var(--h1-variant); }
+.markdown-rendered h2, .HyperMD-header-2, .cm-header-2 { font-variant: var(--h2-variant); }
+.markdown-rendered h3, .HyperMD-header-3, .cm-header-3 { font-variant: var(--h3-variant); }
+.markdown-rendered h4, .HyperMD-header-4, .cm-header-4 { font-variant: var(--h4-variant); }
+.markdown-rendered h5, .HyperMD-header-5, .cm-header-5 { font-variant: var(--h5-variant); }
+.markdown-rendered h6, .HyperMD-header-6, .cm-header-6 { font-variant: var(--h6-variant); }
+
+/* Divider line under a heading level */
+.just-h1-line :is(.markdown-rendered h1:not(.embedded-note-title), .cm-line.HyperMD-header-1),
+.just-h2-line :is(.markdown-rendered h2, .cm-line.HyperMD-header-2),
+.just-h3-line :is(.markdown-rendered h3, .cm-line.HyperMD-header-3),
+.just-h4-line :is(.markdown-rendered h4, .cm-line.HyperMD-header-4),
+.just-h5-line :is(.markdown-rendered h5, .cm-line.HyperMD-header-5),
+.just-h6-line :is(.markdown-rendered h6, .cm-line.HyperMD-header-6) {
+  border-bottom: 1px solid var(--just-heading-line-color, var(--background-modifier-border));
+  padding-bottom: 0.4em;
+  margin-block-end: 0.6em;
+}
+
+/* Title bar above the note (breadcrumb): shown on hover by default */
+body:not(.is-phone):not(.just-title-bar-visible) .view-header-title-container {
+  opacity: 0;
+  transition: opacity 0.1s ease-in-out;
+}
+body:not(.is-phone):not(.just-title-bar-visible):not(.just-title-bar-hidden) .view-header:hover .view-header-title-container,
+body:not(.is-phone):not(.just-title-bar-visible):not(.just-title-bar-hidden) .workspace-tab-header-container:hover + .workspace-tab-container .view-header-title-container,
+body:not(.is-phone):not(.just-title-bar-visible) .view-header-title-container:focus-within {
+  opacity: 1;
+}
+
+.just-window-title-off .titlebar-text {
+  display: none;
+}
+
+/* ==========================================================================
+   4. Lists and tasks
+   ========================================================================== */
+
+body {
+  --checkbox-radius: var(--just-checkbox-radius);
+  --checklist-done-decoration: none;
+  --checklist-done-color: var(--text-normal);
+}
+
+body.just-strike-tasks {
+  --checklist-done-decoration: line-through;
+  --checklist-done-color: var(--text-muted);
+}
+
+input[type=checkbox] {
+  border-radius: var(--checkbox-radius);
+}
+
+/* ==========================================================================
+   5. Tags: small outlined pills by default
+   ========================================================================== */
+
+body {
+  --tag-size: 0.8em;
+  --tag-padding-y: 0.2em;
+  --tag-radius: 14px;
+  --tag-border-width: 1px;
+  --tag-color: var(--text-muted);
+  --tag-color-hover: var(--text-normal);
+  --tag-background: transparent;
+  --tag-background-hover: transparent;
+  --tag-border-color: var(--background-modifier-border);
+  --tag-border-color-hover: var(--background-modifier-border-hover);
+}
+
+body.just-tags-plain {
+  --tag-size: inherit;
+  --tag-padding-x: 0;
+  --tag-padding-y: 0;
+  --tag-border-width: 0px;
+  --tag-background: transparent;
+  --tag-background-hover: transparent;
+  --tag-color: var(--text-accent);
+  --tag-color-hover: var(--text-accent-hover);
+}
+
+/* ==========================================================================
+   6. Blockquotes and callouts
+   ========================================================================== */
+
+body {
+  --blockquote-border-thickness: var(--just-quote-border);
+  --blockquote-border-color: var(--quote-opening-modifier);
+  --blockquote-color: var(--text-muted);
+  --blockquote-font-style: var(--just-quote-style);
+}
+
+.markdown-rendered blockquote,
+.markdown-source-view.mod-cm6 .HyperMD-quote {
+  font-size: var(--just-quote-size);
+  font-style: var(--just-quote-style);
+}
+
+.just-callouts-outlined .callout {
+  --callout-border-width: 1px;
+  --callout-border-opacity: 0.5;
+  --callout-title-size: 0.8em;
+  --callout-blend-mode: normal;
+  overflow: visible;
+  background-color: transparent;
+}
+.just-callouts-outlined .callout .callout-title {
+  width: fit-content;
+  margin-top: -24px;
+  margin-left: -0.75em;
+  padding: 0 0.5em;
+  background-color: var(--background-primary);
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.05em;
+  z-index: 1;
+}
+.just-callouts-outlined .cm-embed-block.cm-callout {
+  padding-top: 12px;
+}
+.just-callouts-outlined .callout-content .callout {
+  margin-top: 18px;
+}
+
+/* ==========================================================================
+   7. Code
+   ========================================================================== */
+
+.just-code-scroll {
+  --code-white-space: pre;
+}
+.just-code-scroll .HyperMD-codeblock.HyperMD-codeblock-bg {
+  overflow-x: auto;
+  white-space: pre;
+}
+.just-code-scroll .cm-hmd-codeblock {
+  white-space: pre !important;
+}
+
+/* ==========================================================================
+   8. Tables: no outer borders by default
+   ========================================================================== */
+
+body {
+  --table-header-border-width: 0;
+  --table-column-first-border-width: 0;
+  --table-column-last-border-width: 0;
+  --table-row-last-border-width: 0;
+  --table-edge-cell-padding-first: 0;
+  --table-edge-cell-padding-last: 0;
+  --table-header-size: var(--table-text-size);
+  --bases-table-column-border-width: 0px;
+  --bases-header-border-width: 0;
+  --table-selection: var(--text-selection);
+  --table-selection-border-width: 0px;
+}
+
+.just-tables-full .markdown-rendered table,
+.just-tables-full .markdown-source-view.mod-cm6 .table-wrapper,
+.just-tables-full .markdown-source-view.mod-cm6 .table-wrapper table {
+  width: 100%;
+}
+
+.just-cell-lines table:not(.calendar) :is(td, th),
+.just-cell-lines .bases-table-container :is(.bases-td, .bases-th) {
+  border: 1px solid var(--background-modifier-border);
+}
+.just-row-lines:not(.just-cell-lines) table:not(.calendar) tbody > tr:not(:last-child) > td {
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+.just-col-lines:not(.just-cell-lines) table:not(.calendar) :is(td, th):not(:last-child) {
+  border-right: 1px solid var(--background-modifier-border);
+}
+.just-row-alt {
+  --table-row-alt-background: var(--background-table-rows);
+  --table-row-alt-background-hover: var(--background-table-rows);
+}
+.just-row-alt table:not(.calendar) tbody > tr:nth-child(odd) > td {
+  background-color: var(--background-table-rows);
+}
+.just-col-alt table:not(.calendar) tr > :is(td, th):nth-child(even) {
+  background-color: var(--background-table-rows);
+}
+.just-table-tabular table:not(.calendar) {
+  font-variant-numeric: tabular-nums;
+}
+.just-table-center :is(.markdown-preview-sizer table, .markdown-source-view.mod-cm6 .table-wrapper) {
+  margin-inline: auto;
+}
+.just-table-nowrap table:not(.calendar) :is(td, th),
+.just-table-nowrap .table-wrapper :is(td, th) {
+  white-space: nowrap;
+}
+.just-table-numbers table:not(.calendar) {
+  counter-reset: just-row;
+}
+.just-table-numbers table:not(.calendar) > tbody > tr {
+  counter-increment: just-row;
+}
+.just-table-numbers table:not(.calendar) > tbody > tr > td:first-child::before {
+  content: counter(just-row);
+  display: inline-block;
+  min-width: 2ch;
+  margin-inline-end: 0.75em;
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.just-row-hover table:not(.calendar) tbody > tr:hover > td {
+  background-color: var(--table-row-background-hover, var(--background-modifier-hover));
+}
+
+/* ==========================================================================
+   9. Embeds
+   ========================================================================== */
+
+.just-embed-strict {
+  --embed-background: transparent;
+  --embed-border-start: 0;
+  --embed-padding: 0;
+}
+.just-embed-strict .markdown-embed-content {
+  --folding-offset: 0px;
+}
+.just-embed-strict :is(.internal-embed .markdown-embed, .markdown-preview-view .markdown-embed) {
+  padding: 0;
+}
+.just-embed-strict .markdown-embed-title,
+.just-embed-hide-title .markdown-embed-title {
+  display: none;
+}
+.just-embed-strict .internal-embed:not([src*="#^"]) .markdown-embed-link {
+  opacity: 0;
+}
+.just-embed-underline .internal-embed:not(.pdf-embed, .bases-embed, .image-embed) {
+  text-decoration-line: underline;
+  text-decoration-style: var(--just-embed-decoration-style);
+  text-decoration-color: var(--just-embed-decoration-color, var(--background-modifier-border-hover));
+}
+
+/* ==========================================================================
+   10. Images
+   ========================================================================== */
+
+body {
+  --image-radius: var(--just-image-radius);
+}
+.markdown-rendered img,
+.markdown-source-view img {
+  border-radius: var(--image-radius);
+}
+.theme-dark :is(.markdown-source-view, .markdown-preview-view) img {
+  opacity: var(--just-image-muted);
+  transition: opacity 0.25s linear;
+}
+.theme-dark :is(.markdown-source-view, .markdown-preview-view) img:hover,
+.theme-dark .print-preview img {
+  opacity: 1;
+}
+.theme-light.just-image-blend :is(.markdown-source-view, .markdown-preview-view) img {
+  mix-blend-mode: multiply;
+}
+
+/* cssclasses: img-grid — consecutive images on one line share it */
+.img-grid .markdown-preview-section :is(div, p):has(> :is(.image-embed, img) ~ :is(.image-embed, img)) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  column-gap: 0.5rem;
+  margin-block: 0.5rem;
+}
+.img-grid .markdown-preview-section :is(div, p):has(> :is(.image-embed, img) ~ :is(.image-embed, img)) > br {
+  display: none;
+}
+.img-grid .markdown-preview-section :is(div, p):has(> :is(.image-embed, img) ~ :is(.image-embed, img)) img {
+  width: 100%;
+  height: 100%;
+  object-fit: var(--just-img-grid-fit);
+  background-color: var(--just-img-grid-background);
+}
+
+@media print {
+  body { --just-image-muted: 1; }
+}
+
+/* ==========================================================================
+   11. Properties
+   ========================================================================== */
+
+body {
+  --metadata-label-width: calc(var(--font-adaptive-small) * var(--just-props-label-width));
+}
+.just-props-heading-off .metadata-properties-heading {
+  display: none;
+}
+.just-props-add-off .mod-root .metadata-add-button {
+  display: none;
+}
+.just-props-icons-off .metadata-property-icon,
+.just-props-icons-off .workspace-leaf-content[data-type=all-properties] .tree-item-icon {
+  display: none;
+}
+.just-props-lines {
+  --metadata-divider-width: 1px;
+  --metadata-gap: 0px;
+}
+
+/* ==========================================================================
+   12. Bases
+   ========================================================================== */
+
+:is(.block-language-base, .bases-embed) .bases-header .bases-toolbar {
+  opacity: var(--just-bases-toolbar-opacity);
+  transition: opacity 0.15s 0.15s;
+}
+:is(.block-language-base, .bases-embed) .bases-header .bases-toolbar:hover {
+  opacity: 1;
+  transition-delay: 0s;
+}
+body {
+  --bases-cards-radius: var(--just-cards-radius);
+  --bases-cards-border-width: var(--just-cards-border-width);
+  --bases-cards-shadow: 0 0 0 var(--just-cards-border-width) var(--background-modifier-border);
+  --bases-cards-shadow-hover: 0 0 0 var(--just-cards-border-width) var(--background-modifier-border-hover);
+}
+.bases-cards-item:hover {
+  background-color: var(--just-cards-background-hover, var(--bases-cards-background));
+}
+
+/* ==========================================================================
+   13. PDFs and progress bars
+   ========================================================================== */
+
+body:not(.just-pdf-shadows) {
+  --pdf-shadow: none;
+  --pdf-thumbnail-shadow: none;
+}
+body:not(.just-pdf-shadows) :is(.pdf-viewer, .pdfViewer) .page {
+  border: 0;
+}
+.theme-dark :is(.pdf-viewer, .pdfViewer) .canvasWrapper {
+  opacity: var(--just-pdf-dark-opacity);
+}
+.theme-dark:not(.just-pdf-invert-off) .workspace-leaf-content[data-type=pdf] :is(.pdf-viewer, .pdfViewer) .canvasWrapper {
+  filter: invert(1) hue-rotate(180deg);
+  mix-blend-mode: screen;
+}
+.theme-light:not(.just-pdf-blend-off) .workspace-leaf-content[data-type=pdf] :is(.pdf-viewer, .pdfViewer) .canvasWrapper {
+  mix-blend-mode: multiply;
+}
+
+:is(.markdown-rendered, .markdown-source-view) progress[value="100"]::-webkit-progress-value {
+  background-color: var(--just-progress-complete, var(--interactive-accent));
+}
+
+/* ==========================================================================
+   14. Editor margin, line numbers, active line
+   ========================================================================== */
+
+body {
+  --folding-offset: var(--just-folding-offset);
+}
+.markdown-source-view.mod-cm6 .cm-gutters {
+  background-color: var(--just-gutter-background);
+  color: var(--just-line-number-color, var(--text-faint));
+}
+.markdown-source-view.mod-cm6 .cm-lineNumbers .cm-gutterElement {
+  min-width: var(--just-folding-offset);
+}
+.markdown-source-view.mod-cm6 .cm-lineNumbers .cm-gutterElement.cm-active {
+  color: var(--just-line-number-color-active, var(--text-muted));
+}
+.just-active-line-on .workspace-leaf-content[data-type=markdown] .cm-line.cm-active {
+  background-color: var(--just-active-line-bg);
+  box-shadow: -25vw 0 var(--just-active-line-bg), 25vw 0 var(--just-active-line-bg);
+}
+
+/* ==========================================================================
+   15. Side panels and ribbon take the page colour
+   ========================================================================== */
+
+body:not(.just-opaque-sidebars) .workspace-ribbon,
+body:not(.just-opaque-sidebars) .workspace-split.mod-sidedock {
+  --background-secondary: var(--background-primary);
+  --ribbon-background: var(--background-primary);
+  --ribbon-background-collapsed: var(--background-primary);
+  --tab-container-background: var(--background-primary);
+}
+
+body.just-opaque-sidebars .workspace-ribbon,
+body.just-opaque-sidebars .workspace-split.mod-sidedock {
+  --ribbon-background: var(--background-secondary);
+  --ribbon-background-collapsed: var(--background-secondary);
+  --tab-container-background: var(--background-secondary);
+}
+
+.mod-sidedock .workspace-tab-header-container,
+.workspace-ribbon.mod-primary:before {
+  border-bottom: 0;
+}
+
+/* Frame colours: gutters, tab bars, their icons */
+body:not(.is-mobile) .workspace,
+body:not(.is-mobile) .workspace-tabs.mod-top .workspace-tab-header-container {
+  background-color: var(--just-frame-bg, var(--background-primary));
+}
+body:not(.is-mobile) .workspace-tab-header-container {
+  --icon-color: var(--just-frame-icon, var(--just-text-muted));
+  --icon-color-hover: var(--just-frame-icon, var(--just-text-muted));
+}
+
+/* ==========================================================================
+   16. Rounded frame around the workspace (desktop)
+   ========================================================================== */
+
+body:not(.is-mobile) .workspace {
+  position: relative;
+  padding: 0 var(--just-gutter) var(--just-gutter);
+}
+
+body:not(.is-mobile):not(.just-frame-off) .workspace::after {
+  content: "";
+  position: absolute;
+  inset: var(--header-height) var(--just-gutter) var(--just-gutter);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--just-frame-radius);
+  pointer-events: none;
+  z-index: var(--layer-cover);
+}
+
+body:not(.is-mobile) .workspace-tabs.mod-top .workspace-tab-header-container {
+  border-bottom: 0;
+}
+
+/* ==========================================================================
+   17. Collapsed panels slide in when the mouse reaches the window edge;
+       the ribbon's edge strip opens the left one. Open panels stay.
+   ========================================================================== */
+
+body:not(.is-mobile):not(.just-autohide-panels-off) .workspace-split.mod-left-split.is-sidedock-collapsed,
+body:not(.is-mobile):not(.just-autohide-panels-off) .workspace-split.mod-right-split.is-sidedock-collapsed,
+body:not(.is-mobile):not(.just-autohide-panels-off):not(.just-ribbon-visible) .workspace-ribbon.mod-primary {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  opacity: 0;
+  z-index: var(--layer-sidedock);
+  transition: transform 180ms ease 250ms, opacity 180ms ease 250ms;
+}
+
+body:not(.is-mobile):not(.just-autohide-panels-off):not(.just-ribbon-visible) .workspace-ribbon.mod-primary {
+  left: 0;
+  transform: translateX(calc(var(--just-gutter) - 100%));
+}
+
+body:not(.is-mobile):not(.just-autohide-panels-off) .workspace-split.mod-left-split.is-sidedock-collapsed,
+body:not(.is-mobile):not(.just-autohide-panels-off) .workspace-split.mod-right-split.is-sidedock-collapsed {
+  display: flex !important;
+  width: var(--just-panel-width) !important;
+}
+
+body:not(.is-mobile):not(.just-autohide-panels-off) .workspace-split.mod-left-split.is-sidedock-collapsed {
+  left: var(--ribbon-width);
+  transform: translateX(calc(-100% - var(--ribbon-width)));
+  border-right: 1px solid var(--background-modifier-border);
+}
+
+/* Without a ribbon, the left panel keeps its own edge strip */
+body:not(.is-mobile):not(.just-autohide-panels-off).just-ribbon-hidden .workspace-split.mod-left-split.is-sidedock-collapsed {
+  left: 0;
+  transform: translateX(calc(var(--just-gutter) - 100%));
+}
+
+body:not(.is-mobile):not(.just-autohide-panels-off) .workspace-split.mod-right-split.is-sidedock-collapsed {
+  right: 0;
+  transform: translateX(calc(100% - var(--just-gutter)));
+  border-left: 1px solid var(--background-modifier-border);
+}
+
+body:not(.is-mobile):not(.just-autohide-panels-off) .workspace-ribbon.mod-primary:hover,
+body:not(.is-mobile):not(.just-autohide-panels-off) .workspace-ribbon.mod-primary:has(~ .mod-left-split.is-sidedock-collapsed:hover),
+body:not(.is-mobile):not(.just-autohide-panels-off) .workspace-ribbon.mod-primary:has(~ .mod-left-split.is-sidedock-collapsed :is(.has-active-menu, input:focus)),
+body:not(.is-mobile):not(.just-autohide-panels-off) .workspace-ribbon.mod-primary:hover ~ .workspace-split.mod-left-split.is-sidedock-collapsed,
+body:not(.is-mobile):not(.just-autohide-panels-off) .workspace-split.mod-left-split.is-sidedock-collapsed:hover,
+body:not(.is-mobile):not(.just-autohide-panels-off) .workspace-split.mod-left-split.is-sidedock-collapsed:has(:is(.has-active-menu, input:focus)),
+body:not(.is-mobile):not(.just-autohide-panels-off) .workspace-split.mod-right-split.is-sidedock-collapsed:hover,
+body:not(.is-mobile):not(.just-autohide-panels-off) .workspace-split.mod-right-split.is-sidedock-collapsed:has(:is(.has-active-menu, input:focus)) {
+  opacity: 1;
+  transform: none;
+  background-color: var(--background-primary);
+  transition-delay: 0ms;
+}
+
+body:not(.is-mobile):not(.just-autohide-panels-off):not(.just-ribbon-visible) .workspace-ribbon.mod-primary:hover:not(:has(~ .mod-left-split.is-sidedock-collapsed)) {
+  border-right: 1px solid var(--background-modifier-border);
+}
+
+body:not(.is-mobile).just-ribbon-hidden .workspace-ribbon.mod-primary {
+  display: none;
+}
+
+body:not(.is-mobile):not(.just-autohide-panels-off) {
+  --frame-ribbon-left: var(--just-gutter);
+}
+
+/* ==========================================================================
+   18. Panel tabs, vault profile, help and settings buttons
+   ========================================================================== */
+
+.just-sidebar-names-on .mod-sidedock .workspace-tab-header-container-inner {
+  --sidebar-tab-text-display: static;
+}
+.just-sidebar-names-single .mod-sidedock .workspace-tab-header-container-inner .workspace-tab-header:only-child {
+  --sidebar-tab-text-display: static;
+}
+:is(.just-sidebar-names-on, .just-sidebar-names-single) .mod-sidedock .workspace-tab-header-inner {
+  gap: var(--size-2-3);
+}
+:is(.just-sidebar-names-on, .just-sidebar-names-single) .mod-sidedock .workspace-tab-header-inner-title {
+  font-weight: 500;
+}
+
+/* Shared: tabs spread over the panel width */
+:is(.just-sidebar-tabs-underline, .just-sidebar-tabs-wide, .just-sidebar-tabs-index, .just-sidebar-tabs-square) .mod-sidedock .workspace-tab-header-spacer {
+  display: none;
+}
+:is(.just-sidebar-tabs-underline, .just-sidebar-tabs-wide, .just-sidebar-tabs-index, .just-sidebar-tabs-square) .mod-sidedock .workspace-tab-header-container {
+  padding-inline-end: 0;
+}
+:is(.just-sidebar-tabs-underline, .just-sidebar-tabs-wide, .just-sidebar-tabs-index, .just-sidebar-tabs-square) .mod-sidedock .workspace-tab-header-container-inner {
+  flex-grow: 1;
+}
+:is(.just-sidebar-tabs-underline, .just-sidebar-tabs-wide, .just-sidebar-tabs-index, .just-sidebar-tabs-square) .mod-sidedock .workspace-tab-header {
+  flex-grow: 1;
+}
+
+/* Underline */
+.just-sidebar-tabs-underline .mod-sidedock .workspace-tab-header-container-inner {
+  gap: 0;
+  margin: 0;
+  padding: 0;
+}
+.just-sidebar-tabs-underline .mod-sidedock .workspace-tab-header,
+.just-sidebar-tabs-underline .mod-sidedock .workspace-tab-header:hover,
+.just-sidebar-tabs-underline .mod-sidedock .workspace-tab-header.is-active,
+.just-sidebar-tabs-underline .mod-sidedock .workspace-tab-header .workspace-tab-header-inner {
+  background-color: transparent;
+  border-radius: 0;
+}
+.just-sidebar-tabs-underline .mod-sidedock .workspace-tab-header .workspace-tab-header-inner {
+  border-bottom: 2px solid transparent;
+}
+.just-sidebar-tabs-underline .mod-sidedock .workspace-tab-header:hover .workspace-tab-header-inner {
+  border-bottom-color: var(--background-modifier-border-hover);
+}
+.just-sidebar-tabs-underline .mod-sidedock .workspace-tab-header.is-active .workspace-tab-header-inner {
+  border-bottom-color: var(--interactive-accent);
+}
+
+/* Wide segmented */
+.just-sidebar-tabs-wide .mod-sidedock .workspace-tab-header-container-inner {
+  margin: 6px 8px;
+  padding: 3px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--just-tab-radius);
+}
+
+/* Index cards and square: the active tab joins the panel below */
+:is(.just-sidebar-tabs-index, .just-sidebar-tabs-square) .mod-sidedock .workspace-tab-header-container-inner {
+  margin: 6px 0 -1px;
+  padding: 1px var(--size-4-2) 0;
+}
+:is(.just-sidebar-tabs-index, .just-sidebar-tabs-square) .mod-sidedock .workspace-tab-header {
+  max-width: 100px;
+  border-radius: var(--just-tab-radius) var(--just-tab-radius) 0 0;
+}
+.just-sidebar-tabs-square .mod-sidedock .workspace-tab-header {
+  border-radius: 0;
+}
+:is(.just-sidebar-tabs-index, .just-sidebar-tabs-square) .mod-sidedock .workspace-tab-header.is-active {
+  background-color: var(--background-secondary);
+  box-shadow: 0 0 0 1px var(--background-modifier-border);
+}
+:is(.just-sidebar-tabs-index, .just-sidebar-tabs-square) .mod-sidedock .workspace-tab-header-container {
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+/* Plain icons: no fill, the active one in accent */
+.just-sidebar-tabs-plain .mod-sidedock .workspace-tab-header,
+.just-sidebar-tabs-plain .mod-sidedock .workspace-tab-header:hover,
+.just-sidebar-tabs-plain .mod-sidedock .workspace-tab-header.is-active {
+  background-color: transparent;
+  box-shadow: none;
+}
+.just-sidebar-tabs-plain .mod-sidedock .workspace-tab-header.is-active {
+  --icon-color: var(--text-accent);
+  --icon-color-active: var(--text-accent);
+  color: var(--text-accent);
+}
+
+/* Vault name and its buttons at the top of the left panel, under the tab bar */
+body:not(.is-mobile).just-vault-profile-top .workspace-split.mod-left-split .workspace-sidedock-vault-profile {
+  position: absolute;
+  top: var(--header-height);
+  z-index: 6;
+  width: 100%;
+  border-top: 0;
+  border-bottom: 1px solid var(--background-modifier-border);
+  background-color: var(--background-primary);
+  -webkit-app-region: no-drag;
+}
+body:not(.is-mobile).just-vault-profile-top .workspace-split.mod-left-split .mod-top .workspace-tab-container {
+  margin-top: calc(var(--header-height) + 8px);
+}
+
+body:not(.is-mobile).just-hide-help .workspace-drawer-vault-actions .clickable-icon:first-child,
+body:not(.is-mobile).just-hide-settings .workspace-drawer-vault-actions .clickable-icon:last-child {
+  display: none;
+}
+body:not(.is-mobile).just-hide-help.just-hide-settings .workspace-drawer-vault-actions {
+  display: none;
+}
+
+/* ==========================================================================
+   19. The status bar hides in the bottom gutter and rises when reached
+   ========================================================================== */
+
+body:not(.is-mobile) .status-bar {
+  background-color: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-right: 0;
+  border-bottom: 0;
+  border-radius: var(--just-frame-radius) 0 0 0;
+}
+
+body:not(.is-mobile):not(.just-autohide-status-off) .status-bar {
+  opacity: 0;
+  transform: translateY(calc(100% - var(--just-gutter)));
+  transition: transform 180ms ease 250ms, opacity 180ms ease 250ms;
+}
+
+body:not(.is-mobile):not(.just-autohide-status-off) .status-bar::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 -64px;
+  z-index: -1;
+}
+
+body:not(.is-mobile):not(.just-autohide-status-off) .status-bar:hover,
+body:not(.is-mobile):not(.just-autohide-status-off) .status-bar:has(.has-active-menu) {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0ms;
+}
+
+.status-bar .status-bar-item {
+  cursor: var(--cursor);
+}
+
+/* ==========================================================================
+   20. Heading level labels (H1–H6) replace the fold arrows; a click still folds
+   ========================================================================== */
+
+body:not(.is-phone):not(.just-heading-labels-off) .cm-line.HyperMD-header .cm-fold-indicator .collapse-indicator svg,
+body:not(.is-phone):not(.just-heading-labels-off) .heading-collapse-indicator svg {
+  display: none;
+}
+
+body:not(.is-phone):not(.just-heading-labels-off) .markdown-source-view.mod-cm6 .cm-line.HyperMD-header .cm-fold-indicator .collapse-indicator,
+body:not(.is-phone):not(.just-heading-labels-off) .markdown-preview-view .heading-collapse-indicator,
+body:not(.is-phone):not(.just-heading-labels-off) .markdown-source-view.mod-cm6 .cm-line.HyperMD-header:not(:has(.cm-fold-indicator))::before {
+  color: var(--text-faint);
+  font-family: var(--font-interface);
+  font-size: 13px;
+  font-style: normal;
+  font-variant: normal;
+  font-weight: 500;
+  line-height: 1;
+  opacity: 1;
+  min-width: 30px;
+  padding-inline: 4px;
+  justify-content: center;
+  border-radius: 4px;
+}
+
+body:not(.is-phone):not(.just-heading-labels-off) .markdown-source-view.mod-cm6 .cm-line.HyperMD-header .cm-fold-indicator {
+  z-index: 3;
+}
+
+body:not(.is-phone):not(.just-heading-labels-off) .markdown-source-view.mod-cm6 .cm-line.HyperMD-header .cm-fold-indicator .collapse-indicator,
+body:not(.is-phone):not(.just-heading-labels-off) .markdown-preview-view .heading-collapse-indicator {
+  cursor: pointer;
+}
+
+body:not(.is-phone):not(.just-heading-labels-off) .markdown-source-view.mod-cm6 .cm-line.HyperMD-header .cm-fold-indicator .collapse-indicator {
+  inset-inline-end: 4px;
+}
+
+body:not(.is-phone):not(.just-heading-labels-off) .markdown-preview-view .heading-collapse-indicator {
+  margin-inline-start: -34px;
+  line-height: inherit;
+  min-height: 22px;
+  z-index: 1;
+}
+
+body:not(.is-phone):not(.just-heading-labels-off) .cm-line.HyperMD-header:not(:has(.cm-fold-indicator)) {
+  position: relative;
+}
+
+body:not(.is-phone):not(.just-heading-labels-off) .markdown-source-view.mod-cm6 .cm-line.HyperMD-header:not(:has(.cm-fold-indicator))::before {
+  position: absolute;
+  inset-inline-end: calc(100% + 4px);
+  top: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+body:not(.is-phone):not(.just-heading-labels-off) .markdown-source-view.mod-cm6 .cm-line.HyperMD-header .cm-fold-indicator .collapse-indicator:hover,
+body:not(.is-phone):not(.just-heading-labels-off) .markdown-preview-view .heading-collapse-indicator:hover {
+  color: var(--text-muted);
+  background-color: var(--background-modifier-hover);
+}
+
+body:not(.is-phone):not(.just-heading-labels-off) .markdown-source-view.mod-cm6 .cm-line.HyperMD-header .cm-fold-indicator.is-collapsed .collapse-indicator,
+body:not(.is-phone):not(.just-heading-labels-off) .markdown-preview-view .heading-collapse-indicator.is-collapsed {
+  color: var(--text-accent);
+}
+
+body:not(.is-phone):not(.just-heading-labels-off) :is(.cm-line.HyperMD-header-1 .cm-fold-indicator .collapse-indicator, .cm-line.HyperMD-header-1:not(:has(.cm-fold-indicator)), h1 > .heading-collapse-indicator)::before { content: "H1"; }
+body:not(.is-phone):not(.just-heading-labels-off) :is(.cm-line.HyperMD-header-2 .cm-fold-indicator .collapse-indicator, .cm-line.HyperMD-header-2:not(:has(.cm-fold-indicator)), h2 > .heading-collapse-indicator)::before { content: "H2"; }
+body:not(.is-phone):not(.just-heading-labels-off) :is(.cm-line.HyperMD-header-3 .cm-fold-indicator .collapse-indicator, .cm-line.HyperMD-header-3:not(:has(.cm-fold-indicator)), h3 > .heading-collapse-indicator)::before { content: "H3"; }
+body:not(.is-phone):not(.just-heading-labels-off) :is(.cm-line.HyperMD-header-4 .cm-fold-indicator .collapse-indicator, .cm-line.HyperMD-header-4:not(:has(.cm-fold-indicator)), h4 > .heading-collapse-indicator)::before { content: "H4"; }
+body:not(.is-phone):not(.just-heading-labels-off) :is(.cm-line.HyperMD-header-5 .cm-fold-indicator .collapse-indicator, .cm-line.HyperMD-header-5:not(:has(.cm-fold-indicator)), h5 > .heading-collapse-indicator)::before { content: "H5"; }
+body:not(.is-phone):not(.just-heading-labels-off) :is(.cm-line.HyperMD-header-6 .cm-fold-indicator .collapse-indicator, .cm-line.HyperMD-header-6:not(:has(.cm-fold-indicator)), h6 > .heading-collapse-indicator)::before { content: "H6"; }
+
+/* ==========================================================================
+   21. Note tabs. Default: framed rectangles with rounded corners
+   ========================================================================== */
+
+body:not(.just-tabs-obsidian):not(.just-tabs-underline) .mod-root .workspace-tabs:not(.mod-stacked) {
+  --tab-background: var(--background-modifier-hover);
+  --tab-container-background: var(--just-frame-bg, var(--background-primary));
+  --tab-height: calc(var(--header-height) - 14px);
+  --tab-curve: 0px;
+  --tab-radius: var(--just-tab-radius);
+  --tab-radius-active: var(--just-tab-radius);
+  --tab-corner-shape: round;
+  --tab-outline-width: 0px;
+  --tab-inner-background-hover: transparent;
+  --tab-inner-background-active: transparent;
+}
+
+body:not(.just-tabs-obsidian):not(.just-tabs-underline) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container-inner {
+  align-items: center;
+  margin: 0;
+  padding: 2px var(--size-4-2) 0 var(--size-4-1);
+}
+
+body:not(.just-tabs-obsidian):not(.just-tabs-underline) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header::before,
+body:not(.just-tabs-obsidian):not(.just-tabs-underline) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header::after,
+body:not(.just-tabs-obsidian):not(.just-tabs-underline) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-inner::after {
+  display: none;
+}
+
+body:not(.just-tabs-obsidian):not(.just-tabs-underline) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header {
+  background: transparent;
+  border: none;
+  border-radius: var(--just-tab-radius);
+  box-shadow: none;
+  height: var(--tab-height);
+  margin-left: var(--size-4-1);
+  padding: 0;
+}
+
+body:not(.just-tabs-obsidian):not(.just-tabs-underline) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header:hover,
+body:not(.just-tabs-obsidian):not(.just-tabs-underline) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active.mod-active {
+  background-color: var(--tab-background);
+}
+
+body:not(.just-tabs-obsidian):not(.just-tabs-underline) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header .workspace-tab-header-inner {
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--just-tab-radius);
+  padding: 0 var(--size-4-1) 0 var(--size-4-2);
+}
+
+body.just-tabs-plain .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header .workspace-tab-header-inner {
+  border-color: transparent;
+}
+
+body:not(.just-tabs-obsidian) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-inner-title {
+  text-overflow: ellipsis;
+  -webkit-mask-image: none;
+}
+
+/* Underline */
+.just-tabs-underline .mod-root {
+  --tab-curve: 0;
+  --tab-radius: 0;
+  --tab-radius-active: 0;
+  --tab-outline-width: 0px;
+  --tab-background-active: transparent;
+}
+.just-tabs-underline .mod-root .workspace-tab-header {
+  border-bottom: 2px solid transparent;
+}
+.just-tabs-underline .mod-root .workspace-tab-header:hover {
+  border-bottom-color: var(--background-modifier-border-hover);
+}
+.just-tabs-underline .mod-root .workspace-tab-header.is-active {
+  border-bottom-color: var(--interactive-accent);
+}
+.just-tabs-underline .mod-root .workspace-tab-header-inner,
+.just-tabs-underline .mod-root .workspace-tab-header-inner:hover {
+  background-color: transparent;
+}
+
+/* Stacked tabs: spine text */
+.just-spine-top-flipped    { --tab-stacked-text-transform: rotate(180deg); --tab-stacked-text-align: right; }
+.just-spine-bottom         { --tab-stacked-text-transform: rotate(180deg); }
+.just-spine-bottom-flipped { --tab-stacked-text-align: right; }
+.just-spine-center         { --tab-stacked-text-align: center; }
+.just-spine-center-flipped { --tab-stacked-text-transform: rotate(180deg); --tab-stacked-text-align: center; }
+.mod-root .workspace-tabs.mod-stacked .workspace-tab-container .workspace-tab-header-inner {
+  flex-direction: var(--just-spine-order);
+}
+
+/* ==========================================================================
+   22. Advanced
+   ========================================================================== */
+
+.just-hide-markdown .is-live-preview :is(.cm-formatting-code.cm-inline-code, .cm-formatting-em, .cm-formatting-strong, .cm-formatting-strikethrough, .cm-formatting-highlight, .cm-formatting-link, .cm-formatting-header, .cm-link-alias-pipe, .cm-hmd-internal-link.cm-link-has-alias) {
+  display: none;
+}
+.just-hide-markdown .is-live-preview .cm-formatting-quote {
+  opacity: 0;
+}
+
+.just-hide-settings-desc .setting-item-description {
+  max-height: 0;
+  padding-top: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 200ms ease-in-out, padding-top 200ms ease-in-out;
+}
+.just-hide-settings-desc .setting-item-name:active + .setting-item-description,
+.just-hide-settings-desc .setting-item-info:active .setting-item-description {
+  max-height: 500px;
+  padding-top: 4px;
+  opacity: 1;
+}
+
+.just-animations-off,
+.just-animations-off * {
+  transition-duration: 0ms !important;
+  animation-duration: 0ms !important;
+}
+.just-animations-fast .mod-sidedock,
+.just-animations-fast .workspace-ribbon,
+.just-animations-fast .status-bar {
+  transition-duration: 70ms !important;
+  transition-delay: 0ms !important;
+}
+
+.just-mobile-toolbar-off .mobile-toolbar {
+  display: none;
+}
+
+/* ==========================================================================
+   23. Print and PDF export
+   ========================================================================== */
+
+@media print {
+  .heading-collapse-indicator { display: none !important; }
+}
