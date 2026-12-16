@@ -39,6 +39,18 @@ The theme needs no plugin: what you see without one is the default look. To chan
 
 Every on/off option is also a command, so it can be given a hotkey.
 
+### New in 1.1
+
+All off by default; switch them on in Style Settings, or per note with `cssclasses`.
+
+- **Task states** (`just-task-states`): own marks for `[-]` cancelled, `[>]` rescheduled, `[<]` scheduled, `[/]` in progress, `[!]` important, `[?]` question, `[*]` star.
+- **Prose**: balanced lines with no single word left on the last line (`just-text-pretty`), hyphenation (`just-hyphens`, following the language Obsidian declares), quiet footnotes (`just-footnotes`).
+- **Image captions** from the alt text (`just-captions`): `![A caption](image.png)` or `![[image.png|A caption]]`.
+- **A quieter screen**: tab bar hidden when only one tab is open, a Focus switch that hides sidebars, ribbon, title bar and status bar, Markdown symbols faded rather than hidden.
+- **Colour schemes**: Paper (default), Sumi and washi, Grey, and Flexoki (the palette by Steph Ango).
+- **Highlight styles**: filled, marker, underline or coloured text, for plain and coloured highlights (`==🔴text==`).
+- **Presets**: ready-made settings in [`presets/`](presets/).
+
 ### Per-note classes
 
 Every class starting with `just-` also works in a note's `cssclasses` property, to apply it to that note only. For example:
@@ -52,6 +64,21 @@ cssclasses:
 ```
 
 `img-grid` places consecutive images side by side.
+
+Minimal's class names work too: `wide`, `max`, `table-lines`, `row-lines`, `col-lines`, `row-alt`, `col-alt`, `row-hover`, `table-numbers`, `table-tabular`, `table-center`, `table-nowrap`, `table-wrap`, `table-small`, `table-tiny`, `embed-strict`, `embed-hide-title`, `img-grid`.
+
+### Image filters
+
+Add at the end of an image link, e.g. `![[image.png#invert]]`:
+
+| Filter | Effect |
+|---|---|
+| `#invert` | Inverted in dark mode (charts, handwriting on white) |
+| `#invertW` | Inverted in light mode |
+| `#blend` | The image's white background melts into the page |
+| `#circle` | Cropped to a circle |
+| `#outline` | Thin border |
+| `#interface` | Soft shadow, for screenshots |
 
 ## Licence
 
